@@ -2,7 +2,7 @@ module.exports = {
   apps: [
     {
       name: 'afker',
-      script: 'src/index.js',
+      script: 'index.js',
       cwd: __dirname,
       instances: 1,
       autorestart: true,

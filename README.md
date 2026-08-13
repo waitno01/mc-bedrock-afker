@@ -4,6 +4,14 @@ Minecraft **Bedrock Edition** AFK bot pool. Each process owns a numeric range of
 
 This is a refactor of the archived `d1.js` farm plus its `d1-stats-grind.js` helper, skin geometry, and IP checker. Secrets that used to be hardcoded (API keys, proxy passwords) now live only in `.env`.
 
+## Companion repositories (required)
+
+This repo does not stand alone. Clone and run the other two packages as well:
+
+- [mc-bedrock-generator](https://github.com/waitno01/mc-bedrock-generator) — Microsoft / PlayFab caches (`ACCOUNT{n}` → `.msa-cache-bedrock-*`)
+- [mc-bedrock-proxy](https://github.com/waitno01/mc-bedrock-proxy) — local UDP → SOCKS5 UDP ASSOCIATE relay
+- [mc-bedrock-afker](https://github.com/waitno01/mc-bedrock-afker) — this package (Bedrock clients / AFK pool)
+
 ## Risk / use disclaimer
 
 **Use at your own risk.** This software is provided under the MIT License **with no warranty**.
@@ -75,6 +83,7 @@ Put PlayFab caches from the generator next to `.env` (or set `DATA_DIR`). Start 
 
 ```bash
 npm start
+# or: node index.js
 # or
 pm2 start ecosystem.config.js
 ```
@@ -107,6 +116,7 @@ ACCOUNT1=you@example.com:password
 ## Layout
 
 ```
+index.js                     # repo-root entry (`npm start` / `node index.js`)
 src/index.js                 # pool manager, BotState, client factory
 src/grind.js                 # break/place/totem/RTP grind (was d1-stats-grind.js)
 src/classic_skin_geometry.js # Geyser classic geometry (MIT)
@@ -118,5 +128,5 @@ ecosystem.config.js
 
 ## Related packages
 
-- [`../mc-bedrock-generator`](../mc-bedrock-generator) — PlayFab token generation
-- [`../mc-bedrock-proxy`](../mc-bedrock-proxy) — UDP SOCKS5 relay
+- [mc-bedrock-generator](https://github.com/waitno01/mc-bedrock-generator) — PlayFab token generation
+- [mc-bedrock-proxy](https://github.com/waitno01/mc-bedrock-proxy) — UDP SOCKS5 relay
