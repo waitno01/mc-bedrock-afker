@@ -1,0 +1,46 @@
+# Secrets & local config
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Auth / MSA caches (contain tokens)
+.msa-cache-*/
+.msa-cache-*
+.email-cache-*/
+auth_cache/
+tokens/
+*-cache.json
+*_live-cache.json
+*_xbl-cache.json
+*_pfb-cache.json
+*_bed-cache.json
+*_keypair.json
+
+# Accounts / credentials
+bot_accounts.json
+failed_accounts.txt
+banned_bots.json
+*accounts*.txt
+*accounts*.json
+bedrock_usernames.txt
+
+# Runtime databases / logs
+*.db
+*.db-shm
+*.db-wal
+*.log
+logs/
+screenshots/
+.d1-afk-state
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+.cursor/
+.claude/
+*.swp
+__pycache__/
